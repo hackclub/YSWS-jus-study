@@ -72,6 +72,13 @@ body {
   --animate-marquee-right: marquee-right 20s linear infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.animate-marquee-left,
+	.animate-marquee-right {
+		animation: none;
+	}
+}
+
 .hackclub-anchor {
   position: fixed;
   top: 0;

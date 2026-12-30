@@ -38,7 +38,7 @@ interface UserHistoryProjectCardProps extends ProjectCardProps {
 export function UserHistoryProjectCard({ locks, project, nDevlogs, ...props }: UserHistoryProjectCardProps) {
 	const lock = locks?.find((l) => l.unlockedAt === null)
 	return (
-		<Link to={`/projects/${project.id}`} className="p-4 border-4 bg-dark-red text-egg-yellow text-4xl rounded-4xl" prefetch="viewport">
+		<Link to={`/projects/${project.id}`} className="p-4 border-4 bg-dark-red text-egg-yellow text-4xl rounded-4xl" prefetch="intent">
 			<div className="flex items-center justify-between">
 				<h2 className="text-5xl text-beige">{project.name}</h2>
 				{lock && (

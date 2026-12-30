@@ -52,8 +52,6 @@ export function Layout({
 
 				<meta name="apple-mobile-web-app-capable" content="yes" />
 				<meta name="apple-mobile-web-app-title" content="Jus'STUDY" />
-				<link rel="apple-touch-icon" href="/logo.png" />
-				<link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
 				{/*<link rel="preload" as="image" href="/background.webp" fetchPriority="high" />*/}
 
 				<Meta />

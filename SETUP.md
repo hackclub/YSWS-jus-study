@@ -98,6 +98,12 @@ bun run type-check
 bun run test
 ```
 
+### Test from another device on the same Wi-Fi
+
+The dev client listens on port 5173 on the local network. Find this computer's Wi-Fi IPv4 address (for example, with `ipconfig` on Windows), then open `http://<computer-ip>:5173` on both devices. The client sends API requests to port 3000 on the same host unless `VITE_SERVER_URL` is set.
+
+For login, set `CLIENT_URL` and `CORS_ORIGIN` in `server/.env` to `http://<computer-ip>:5173`, and `SERVER_URL` to `http://<computer-ip>:3000`. If `client/.env` has `VITE_SERVER_URL=http://localhost:3000`, replace it with `http://<computer-ip>:3000` or remove it for local development. Restart both servers after changing the environment. The Hack Club Auth app must also allow `http://<computer-ip>:3000/api/auth/oauth2/callback/hackclub-auth` as a redirect URI. If it does not allow a local HTTP address, use an approved HTTPS development hostname for the OAuth callback. Keep ports 5173 and 3000 accessible only on a trusted local network.
+
 ## Databases
 Use `cd server && bun run src/db/migrate.ts` exclusively or `cd server && bunx drizzle-kit migrate` (not recommended due to less verbosity when errors happen). 
 > [!ERROR]

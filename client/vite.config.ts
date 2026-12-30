@@ -4,6 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
 	plugins: [reactRouter(), tailwindcss()],
+	server: {
+		host: "0.0.0.0",
+		strictPort: true,
+	},
 	resolve: {
 		tsconfigPaths: true
 	},

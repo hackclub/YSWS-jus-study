@@ -22,7 +22,7 @@ export default function AdminPage() {
 					{data?.results.map((user) => (
 						<Link key={user.id} className="flex flex-row items-center gap-2 border-dark-red border-2 rounded-2xl p-4" to={`/admin/user-history/${user.id}`} prefetch="intent">
 							{user.image && (
-								<img alt="user pfp" src={user.image} className="size-20 rounded-full" />
+								<img alt="user pfp" src={user.image} className="size-20 rounded-full" loading="lazy" decoding="async" />
 							)}
 							<span>{user.nickname} ({user.slackId})</span>
 							<span className="border border-dark-red rounded-full p-1 text-xl">{user.type}</span>

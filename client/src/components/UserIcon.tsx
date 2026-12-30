@@ -11,7 +11,7 @@ export function Avatar(props: { imageURL?: string | null, size?: number, hideMis
 		<div>
 			{props.imageURL ? (
 				<div className="w-fit rounded-full">
-					<img src={props.imageURL} className={`size-${String(props.size || 20)} rounded-full`} />
+					<img src={props.imageURL} className={`size-${String(props.size || 20)} rounded-full`} loading="lazy" decoding="async" />
 				</div>
 			) : (
 				<div className="bg-gray-600 w-fit rounded-full p-4">

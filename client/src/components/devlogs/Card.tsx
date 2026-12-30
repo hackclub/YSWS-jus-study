@@ -32,7 +32,7 @@ export function DevlogCard({ devlog, project, user }: DevlogCardProps) {
 			<div className="flex flex-col items-start text-egg-yellow">
 				<div className="flex flex-row gap-2 items-center">
 					{user && (
-						<Link className="flex flex-row gap-2 items-center" to={`/users/${user.id}`} prefetch="viewport">
+						<Link className="flex flex-row gap-2 items-center" to={`/users/${user.id}`} prefetch="intent">
 							{user.image && (
 								<Avatar size={8} imageURL={user.image} />
 							)}
@@ -41,7 +41,7 @@ export function DevlogCard({ devlog, project, user }: DevlogCardProps) {
 					)}
 
 					<p>logged {secondsToFormatTime(devlog.timeLogged)} for {project ? (
-						<Link className="underline underline-offset-2" to={`/projects/${project.id}`} prefetch="viewport">{project.name}</Link>
+						<Link className="underline underline-offset-2" to={`/projects/${project.id}`} prefetch="intent">{project.name}</Link>
 					) : (
 						<span className="bg-egg-yellow h-6 w-32 animate-pulse rounded-md inline-block" />
 					)}</p>
@@ -53,6 +53,8 @@ export function DevlogCard({ devlog, project, user }: DevlogCardProps) {
 					<img
 						src={devlog.attachments[current]}
 						className={"w-full aspect-auto object-fill"}
+						loading="lazy"
+						decoding="async"
 					/>
 
 					{devlog.attachments.length > 1 && (

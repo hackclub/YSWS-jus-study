@@ -21,7 +21,7 @@ function OrderBox({ order }: {
 			</div>
 			<div className="flex flex-row w-full">
 				{order.item.image && (
-					<img src={order.item.image} alt={`image of ${order.item.name}`} className="w-1/3" />
+					<img src={order.item.image} alt={`image of ${order.item.name}`} className="w-1/3" loading="lazy" decoding="async" />
 
 				)}
 

@@ -6,6 +6,7 @@ import RewardBox from "@client/components/RewardBox";
 import { useState } from "react";
 import { ChevronDown, ChevronLeft } from "lucide-react";
 import { useSearchParams } from "react-router";
+import { pushError } from "@client/lib/errors";
 
 import colorBanner1 from "@client/assets/ColorBanner_1.svg";
 
@@ -24,7 +25,7 @@ const rewardItems = [
 
 const rotations = [3, -4, 2, -5, 4, -2, 5, -3, 2, -4]
 
-const LandingContent = ({ onStart }: { onStart: (ev: React.MouseEvent) => void }) => (
+const LandingContent = ({ onStart, isLoggingIn }: { onStart: (ev: React.MouseEvent) => void, isLoggingIn: boolean }) => (
 	<>
 		<div className="flex lg:h-32 overflow-clip">
 			<img src="/logo_landing.svg" alt="jus'study logo" />
@@ -43,9 +44,10 @@ const LandingContent = ({ onStart }: { onStart: (ev: React.MouseEvent) => void }
 		<div className="flex flex-col sm:flex-row flex-wrap gap-4 lg:gap-8 2xl:gap-10 text-base sm:text-lg lg:text-3xl 2xl:text-4xl justify-start items-center">
 			<Button
 				onClick={onStart}
-				className="w-full sm:w-auto text-center bg-dark-red text-egg-yellow border-4 border-egg-yellow"
+				disabled={isLoggingIn}
+				className="w-full sm:w-auto text-center bg-dark-red text-egg-yellow border-4 border-egg-yellow disabled:opacity-60"
 			>
-				Start
+				{isLoggingIn ? "Opening sign-in…" : "Start"}
 			</Button>
 			<Button
 				href="/guides"
@@ -167,16 +169,40 @@ function Footer() {
 }
 export default function Component() {
 	const [params] = useSearchParams()
+	const [isLoggingIn, setIsLoggingIn] = useState(false)
 
 	const login = async (ev: React.MouseEvent) => {
 		ev.preventDefault();
+		if (isLoggingIn) return
+
+		setIsLoggingIn(true)
 		const raw = params.get("redirectTo")
 		const redirectTo = raw && raw.startsWith("/") && !raw.startsWith("//") ? raw : "/home"
-		await authClient.signIn.social({
-			provider: "hackclub-auth",
-			newUserCallbackURL: clientURL("/onboarding").toString(),
-			callbackURL: clientURL(redirectTo).toString()
-		});
+		const controller = new AbortController()
+		const timeoutId = window.setTimeout(() => controller.abort(), 10_000)
+		try {
+			const { error } = await authClient.signIn.social({
+				provider: "hackclub-auth",
+				newUserCallbackURL: clientURL("/onboarding").toString(),
+				callbackURL: clientURL(redirectTo).toString(),
+				fetchOptions: { signal: controller.signal },
+			});
+			if (error) {
+				setIsLoggingIn(false)
+				pushError(error.message ?? "Could not start sign-in. Please try again.", "Sign-in failed")
+			}
+		} catch (error) {
+			setIsLoggingIn(false)
+			let message = "Could not start sign-in. Please try again."
+			if (controller.signal.aborted) {
+				message = "Sign-in is taking too long. Please try again."
+			} else if (error instanceof Error) {
+				message = error.message
+			}
+			pushError(message, "Sign-in failed")
+		} finally {
+			window.clearTimeout(timeoutId)
+		}
 	};
 
 	return (
@@ -187,15 +213,16 @@ export default function Component() {
 				{import.meta.env.VITE_HIDE_LOGIN !== "yes" && (
 					<button
 						onClick={login}
-						className="fixed top-8 right-8 lg:top-12 lg:right-12 text-xl lg:text-3xl 2xl:text-4xl underline opacity-80 hover:opacity-100 transition-opacity cursor-pointer text-[#282828] z-20"
+						disabled={isLoggingIn}
+						className="fixed top-8 right-8 lg:top-12 lg:right-12 text-xl lg:text-3xl 2xl:text-4xl underline opacity-80 hover:opacity-100 transition-opacity cursor-pointer text-[#282828] z-20 disabled:cursor-wait"
 					>
-						Login
+						{isLoggingIn ? "Opening sign-in…" : "Login"}
 					</button>
 				)}
 
 				<div className="left-0 w-full pointer-events-none">
 					<div className="pointer-events-auto flex flex-col w-5/6 mx-auto mt-24 sm:mt-48 lg:mt-30 2xl:mt-72 gap-4 2xl:gap-10">
-						<LandingContent onStart={login} />
+						<LandingContent onStart={login} isLoggingIn={isLoggingIn} />
 					</div>
 				</div>
 			</div>

@@ -55,6 +55,14 @@ const app = new Hono<Env>().basePath("/api")
 	.use(csrf({ origin: ENV.CORS_ORIGIN }))
 	.use(
 		async (c, next) => {
+			if (new URL(c.req.url).pathname.startsWith("/api/auth/")) {
+				// Better Auth resolves its own session for these endpoints.
+				c.set("user", null);
+				c.set("session", null);
+				await next();
+				return;
+			}
+
 			const session = await auth.api.getSession({ headers: c.req.raw.headers });
 
 			if (!session) {

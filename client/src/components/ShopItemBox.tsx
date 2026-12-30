@@ -25,7 +25,7 @@ export function AdminShopItemBox(props: AdminShopItemBoxProps) {
 		<div className="bg-dark-red border-2 border-egg-yellow p-4 flex items-center relative rounded-4xl gap-4">
 			<div className="rounded-md overflow-clip">
 				{props.item.image && (
-					<img src={props.item.image} alt={`Image of the shop item "${props.item.name}"`} className="aspect-square h-fit" />
+					<img src={props.item.image} alt={`Image of the shop item "${props.item.name}"`} className="aspect-square h-fit" loading="lazy" decoding="async" />
 				)}
 			</div>
 			<div>
@@ -75,7 +75,7 @@ export default function ShopItemBox(props: ShopItemBoxProps) {
 
 			{props.item.image && (
 				<div className="max-h-1/2 rounded-lg overflow-clip">
-					<img src={props.item.image} alt={`Image of the shop item "${props.item.name}"`} className="aspect-square" />
+					<img src={props.item.image} alt={`Image of the shop item "${props.item.name}"`} className="aspect-square" loading="lazy" decoding="async" />
 				</div>
 			)}
 		</div>
